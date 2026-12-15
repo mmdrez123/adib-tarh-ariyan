@@ -128,3 +128,19 @@ dialog button,dialog span{font-size:12px}dialog button{padding-inline:6px}
 .flat #poster{cursor:default}
 .flat .controls{margin-top:5px}
 #viewport.ready{cursor:grab}
+.services{align-items:stretch}
+article{display:flex;flex-direction:column}
+article>p{margin-bottom:20px}
+article details{margin-top:auto;border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:700;line-height:1.75;list-style:none;padding-top:16px;color:#974009}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:22px/1 Arial;color:#bf510b}
+details[open] summary::after{content:"−"}
+details p{padding-top:12px;color:#405269}
+.questions{background:white;border-top:1px solid var(--line)}
+.questions .wrap{display:grid;grid-template-columns:1fr 1.65fr;gap:5%}
+.questions a{color:#98420a;font-weight:650}
+.questions details{padding:18px 0;border-bottom:1px solid var(--line)}
+.questions summary{color:var(--ink);font-size:18px;padding:0}
+.questions h2{margin-bottom:14px}
+@media(max-width:850px){.questions .wrap{grid-template-columns:1fr;gap:20px}.questions summary{font-size:16px}}
