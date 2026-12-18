@@ -144,3 +144,21 @@ details p{padding-top:12px;color:#405269}
 .questions summary{color:var(--ink);font-size:18px;padding:0}
 .questions h2{margin-bottom:14px}
 @media(max-width:850px){.questions .wrap{grid-template-columns:1fr;gap:20px}.questions summary{font-size:16px}}
+#part,.account{font:600 14px V;background:#20374d;color:white;border:1px solid #506277;padding:7px 14px;border-radius:9px}
+#part{cursor:pointer;border-color:#ff8532}
+.account:hover,#panel .primary{background:var(--orange);color:var(--ink)}
+.support{text-align:right}
+#panel{width:min(440px,93vw);padding:26px;background:white;color:var(--ink)}
+#panel h2{font-size:22px;margin-bottom:16px}
+#panel a,#panel button{font-size:14px;font-weight:650}
+#panel a{display:block;color:#36516b;margin-top:18px;text-align:center}
+#dismiss{float:left;font-size:22px!important;padding:0 10px}
+#panel form,#panel article{display:grid;gap:12px;margin:12px 0}
+#panel input,#panel textarea,#panel article{font:inherit;width:100%;border:1px solid #ccd7e2;border-radius:9px;padding:10px;overflow-wrap:anywhere;min-width:0}
+#panel article{background:#f4f7fb}
+#panel article p{white-space:pre-wrap}
+#panel small{color:#516579}
+#panel .primary{border-radius:8px}
+#notice{color:#a0390a}
+@media(max-width:1180px){.call{display:none}}
+@media(max-width:600px){.brand img{width:37vw}.account{font-size:12px;padding:7px}}

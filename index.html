@@ -43,8 +43,9 @@
 <body id="home">
 <header><div class="wrap bar">
 <a href="#home" class="brand"><img src="assets/brand.webp" alt="شرکت مهندسی ادیب طرح آرین"></a>
+<button class="account">ورود / ثبت‌نام</button>
 <button id="menu" aria-expanded="false" aria-controls="links">☰ منو</button>
-<nav id="links"><a href="#services">توانمندی‌ها</a><a href="#gallery">گالری صنعتی</a><a href="#about">سوابق و رزومه</a><a href="#contact">تماس با ما</a></nav>
+<nav id="links"><a href="#services">توانمندی‌ها</a><a href="#gallery">گالری صنعتی</a><a href="#about">سوابق و رزومه</a><a href="#contact">تماس با ما</a><button class="support">پشتیبانی</button></nav>
 <a class="call" href="tel:+983152734752"><bdi>۰۳۱ ۵۲۷۳ ۴۷۵۲</bdi><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3H3c-1 0-1 3 0 6 2 6 7 11 13 12 4 1 5 0 5-2v-3l-5-2-2 2c-3-1-5-3-6-6l2-2-2-5Z"/></svg></a>
 </div></header>
 <main>
@@ -55,7 +56,7 @@
 <div class="cta"><a class="btn" href="#gallery">مشاهدهٔ گالری <span>←</span></a><a class="outline" href="assets/adib-profile.pdf" target="_blank" rel="noopener">رزومهٔ شرکت <small>PDF</small></a></div>
 </div>
 <div class="studio">
-<div class="topline"><span>مدل تعاملی چرخ‌دنده</span><b dir="ltr">ATA &nbsp; / &nbsp; 01</b></div>
+<div class="topline"><select hidden id="part" aria-label="انتخاب مدل سه‌بعدی"><option>چرخ‌دنده</option><option>بلبرینگ</option><option>فلنج پیچ‌دار</option><option>پولی دوشیار</option></select><b dir="ltr">ATA &nbsp; / &nbsp; 01</b></div>
 <div id="viewport"><img id="poster" src="assets/solid.webp" alt="مدل چرخ‌دنده">
 <canvas id="gear" tabindex="0" aria-label="برای چرخاندن مدل، آن را بکشید یا از کلیدهای جهت استفاده کنید"></canvas>
 <div class="zoom"><button id="near" aria-label="بزرگ‌نمایی">+</button><button id="far" aria-label="کوچک‌نمایی">−</button><button id="reset" aria-label="نمای اولیه">↺</button></div>
@@ -102,5 +103,6 @@
 <div><small>دفتر و تلفن همراه</small><a dir="ltr" href="tel:+983152734752">۰۳۱ ۵۲۷۳ ۴۷۵۲</a><a dir="ltr" href="tel:+989133687398">۰۹۱۳ ۳۶۸ ۷۳۹۸</a><a dir="ltr" href="tel:+989132298151">۰۹۱۳ ۲۲۹ ۸۱۵۱</a></div>
 <div><small>پست الکترونیکی</small><a dir="ltr" href="mailto:adibtarharian.co@gmail.com">adibtarharian.co@gmail.com</a><a class="save" download href="assets/adib.vcf">ذخیرهٔ کارت تماس ↓</a></div></div>
 <div class="end"><a href="#faq">پرسش‌های متداول</a><a href="#home">بازگشت به بالا ↑</a></div></div></footer>
+<dialog id="panel" aria-labelledby="heading"><button id="dismiss" aria-label="بستن">×</button><h2 id="heading"></h2><section id="content"></section><p role="status" id="notice"></p><a href="tel:+983152734752">پشتیبانی تلفنی · ۰۳۱ ۵۲۷۳ ۴۷۵۲</a></dialog><script defer src="account.js"></script>
 <dialog id="large"><button id="close" aria-label="بستن">×</button><img alt="" id="big"><div><button id="back">→ قبلی</button><span id="label"></span><button id="forward">بعدی ←</button></div></dialog>
 </body></html>
