@@ -222,3 +222,33 @@ footer{border-top:3px solid #ba9966}
 #panel input[type=file]{font-size:14px}
 #panel button:disabled{opacity:.6;cursor:wait}
 #panel .cvDownload{color:#6b490a;text-decoration:underline;margin:0}
+
+/* Corporate typography and colour system */
+:root{--ink:#172b3c;--orange:#dcc08f;--line:#d6dde2}
+body{background:#f5f7f9}
+header,.partners,.services article,.questions,aside{background:white}
+.hero,#gallery,footer{background:#102336}
+.hero{background:radial-gradient(ellipse at 24% 43%,#29435a,transparent 54%),#102336;border-bottom-color:#b69867}
+.signature{font:500 12px Arial,sans-serif;letter-spacing:.28em;color:#e5cfaa;margin-bottom:16px}
+h1,h2,.hiring h2{font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(35px,4.6vw,65px)}
+h1 em{background:none;color:#e8cda1}
+.intro p,.caption p,footer p,.guide,.topline,.topline b{color:#dbe4ed}
+.btn,.btn:hover{background:#e8d2ac;color:#132536;box-shadow:none}
+.btn:hover{background:#f5e5c7}
+#part,.controls,.zoom button,.pager button,.bar .account,#applyJob{background:#132b41;border-color:#536678;color:white}
+.account:hover,#applyJob:hover{background:#254864;color:white}
+.services article:hover{background:#f7f9fb}
+.services article p,.history p,.hiring p{color:#405164}
+.hiring p{max-width:62ch}
+summary,summary:after,.questions a,.cardSides a{color:#30526b}
+#careers{background:#e9eef2;color:var(--ink);border-block:1px solid var(--line)}
+.hiring h2{color:var(--ink)}
+.jobActions a{background:transparent;color:var(--ink);border-color:#788b98;box-shadow:none}
+.jobActions a:hover{background:white}
+.cardSides img{border-radius:2px;box-shadow:none}
+#panel,#panel article,#panel input,#panel textarea,#panel .primary{border-radius:4px}
+#panel .primary{background:#142c43;color:white}
+@media(min-width:851px){nav{gap:clamp(12px,1.35vw,24px)}}
+@media(max-width:1390px){.bar .call{display:none}}
+@media(max-width:420px){.brand img{width:34vw}.bar .account{padding:6px;font-size:12px}}

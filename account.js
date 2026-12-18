@@ -22,9 +22,9 @@
       throw Error(
         {
           400: "اطلاعات واردشده را بررسی کنید.",
-          401: "ایمیل یا رمز اشتباه است یا نشست شما پایان یافته است.",
+          401: "نشانی پست الکترونیکی یا رمز عبور صحیح نیست یا اعتبار نشست به پایان رسیده است.",
           409: "این آدرس قابل ثبت نیست.",
-          429: "تعداد درخواست‌ها زیاد است. کمی بعد تلاش کنید.",
+          429: "تعداد درخواست‌ها زیاد است. پس از چند دقیقه تلاش کنید.",
         }[r.status] || "سرویس حساب کاربری در دسترس نیست.",
       );
     return r.json();
@@ -52,8 +52,8 @@
       `<form id="cvForm">
     <label>نام، شمارهٔ تماس و زمینهٔ همکاری<textarea name="note" required maxlength="1000" rows="4"></textarea></label>
     <label>فایل رزومه<input type="file" name="pdf" accept="application/pdf,.pdf" required></label>
-    <small>فایل PDF تا ۱ مگابایت. فقط شما و پشتیبانی به فایل این تیکت دسترسی دارید.</small>
-    <button class="primary">ارسال رزومه</button></form><button id="cancelCv">بازگشت به تیکت‌ها</button>`,
+    <small>فایل PDF تا ۱ مگابایت. فقط شما و پشتیبانی به فایل این درخواست دسترسی دارید.</small>
+    <button class="primary">ارسال رزومه</button></form><button id="cancelCv">بازگشت به درخواست‌ها</button>`,
     );
     $("#cancelCv").onclick = run(() => {
       applying = false;
@@ -78,14 +78,14 @@
               400: "فایل PDF معتبر و اطلاعات تماس را بررسی کنید.",
               401: "دوباره وارد حساب شوید.",
               409: "حداکثر ۵ رزومه برای هر حساب قابل ثبت است.",
-              429: "کمی بعد دوباره تلاش کنید.",
+              429: "پس از چند دقیقه دوباره تلاش کنید.",
             }[res.status] || "ارسال انجام نشد. دوباره تلاش کنید.",
           );
         const { ticket } = await res.json();
         applying = false;
         screen(
           "رزومه ثبت شد",
-          `<p>کد پیگیری شما <strong>${num(ticket)}</strong> است. پاسخ پشتیبانی را در تیکت‌های من ببینید.</p><button id="trackCv" class="primary">مشاهدهٔ تیکت‌ها</button>`,
+          `<p>کد پیگیری شما <strong>${num(ticket)}</strong> است. پاسخ پشتیبانی را در درخواست‌های من ببینید.</p><button id="trackCv" class="primary">مشاهدهٔ درخواست‌ها</button>`,
         );
         $("#trackCv").onclick = run(dashboard);
       } finally {
@@ -97,10 +97,10 @@
     const action = register ? "ثبت‌نام" : "ورود";
     screen(
       applying ? action + " برای ارسال رزومه" : action,
-      `<form><label>ایمیل<input type=email name=email dir=ltr required autocomplete=email maxlength=254></label>
+      `<form><label>پست الکترونیکی<input type=email name=email dir=ltr required autocomplete=email maxlength=254></label>
  <label>رمز عبور<input type=password name=password dir=ltr required minlength=10 maxlength=256 autocomplete="${register ? "new" : "current"}-password"></label>
  <small>حداقل ۱۰ نویسه</small><button class=primary>${action}</button></form>
- <button id=switch>${register ? "قبلاً ثبت‌نام کرده‌ام" : "ساخت حساب جدید"}</button>`,
+ <button id=switch>${register ? "ورود به حساب کاربری" : "ایجاد حساب کاربری"}</button>`,
     );
     $("#switch").onclick = () => auth(!register);
     $("#content form").onsubmit = run(async (e) => {
@@ -115,12 +115,12 @@
     "<label>پیام<textarea rows=3 name=body maxlength=2000 required></textarea></label><button class=primary>ارسال پیام</button>";
   async function dashboard() {
     const user = await api("me");
-    account.textContent = user.email ? "حساب من" : "ورود / ثبت‌نام";
+    account.textContent = user.email ? "حساب کاربری" : "ورود و ثبت‌نام";
     if (!user.email) return auth();
     if (applying) return application();
     const tickets = await api("tickets");
     screen(
-      user.staff ? "مدیریت پشتیبانی" : "تیکت‌های من",
+      user.staff ? "مدیریت پشتیبانی" : "درخواست‌های من",
       `<small>${escape(user.email)}</small> <button id=exit>خروج</button>
  <details ${tickets.length ? "" : "open"}><summary>ثبت درخواست جدید</summary><form><label>موضوع<input required maxlength=100 name=title></label>${message}</form></details>
  <button id=refresh>به‌روزرسانی پیام‌ها ↻</button>
@@ -131,13 +131,13 @@
      ) => `<article><strong>کد ${num(t.id)} · ${escape(t.title)}</strong>${t.resume ? `<a class="cvDownload" href="api/resume/${t.id}" download>دریافت رزومه (PDF) ↓</a>` : ""}<small>${user.staff ? escape(t.email) : ""} · ${t.closed ? "بسته" : t.messages.at(-1)?.staff ? "پاسخ داده شد" : "در انتظار پاسخ"}</small>
  <details><summary>گفت‌وگو</summary>
  ${t.messages.map((m) => `<small>${m.staff ? "پشتیبانی" : "مشتری"} · ${new Date(m.created).toLocaleString("fa-IR")}</small><p dir=auto>${escape(m.body)}</p>`).join("")}
- ${t.closed ? "" : `<form data-id="${t.id}">${message}</form><button data-close="${t.id}">بستن تیکت</button>`}</details></article>`,
+ ${t.closed ? "" : `<form data-id="${t.id}">${message}</form><button data-close="${t.id}">بستن درخواست</button>`}</details></article>`,
    )
    .join("")}`,
     );
     $("#exit").onclick = run(async () => {
       await api("logout", {});
-      account.textContent = "ورود / ثبت‌نام";
+      account.textContent = "ورود و ثبت‌نام";
       panel.close();
     });
     $("#refresh").onclick = run(dashboard);
