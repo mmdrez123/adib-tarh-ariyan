@@ -1,4 +1,24 @@
 (()=>{
+ const root=document.documentElement, toggle=document.getElementById('appearance');
+ const system=matchMedia('(prefers-color-scheme: dark)');
+ let choice;
+ try{choice=localStorage.getItem('adib-theme')}catch{}
+ function apply(){
+   const dark=choice?choice==='dark':system.matches;
+   root.dataset.theme=dark?'dark':'light';
+   toggle.setAttribute('aria-pressed',String(dark));
+   toggle.title=dark?'تغییر به حالت روشن':'تغییر به حالت تاریک';
+   document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#101113':'#ffffff');
+ }
+ toggle.onclick=()=>{
+   choice=root.dataset.theme==='dark'?'light':'dark';
+   apply();
+   try{localStorage.setItem('adib-theme',choice)}catch{}
+ };
+ system.addEventListener('change',apply);
+ apply();
+})();
+(()=>{
  const $=id=>document.getElementById(id);
  function menu(open){$('links').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open)}
  $('menu').onclick=()=>menu(!$('links').classList.contains('open'));
