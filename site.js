@@ -55,3 +55,12 @@
  src.onload=()=>{if(!view.classList.contains('ready'))fallback()};
  document.head.appendChild(src);
 })();
+for(const side of document.querySelectorAll('[data-card]')){
+  side.onclick=()=>{
+    const preview=document.getElementById('cardPreview');
+    const picture=preview.querySelector('img');
+    picture.src=side.firstElementChild.src;
+    picture.alt=side.firstElementChild.alt;
+    preview.showModal();
+  }
+}

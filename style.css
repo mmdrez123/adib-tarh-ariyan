@@ -195,3 +195,25 @@ h1 em{background:linear-gradient(115deg,#c59d61,#ffe6b5,#c79f68);background-clip
 footer{border-top:3px solid #ba9966}
 @media(min-width:1001px){.lead{padding-block:58px}.pad{padding-block:96px}.services article{padding:35px}}
 @media(max-width:600px){.bar .account{padding:7px}.signature{margin-bottom:13px;font-size:10px}.hero{background:radial-gradient(ellipse at 50% 72%,#363330,#101112 64%)}}
+#careers{background:#e9ebea;color:#27312e}
+.hiring{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px;padding:62px 0}
+.jobIcon{width:112px;padding:26px;background:white}
+.hiring h2{margin:0 0 6px;font-size:clamp(24px,2.4vw,36px);font-weight:900;color:#111715}
+.hiring p{color:#525853}
+.jobActions{display:grid;gap:10px}
+.jobActions>*{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:750;padding:12px 24px;border:1px solid #79847d;border-radius:3px}
+.jobActions a{background:#8ac64b;border-color:#8ac64b;color:#15260f;box-shadow:0 9px 24px #17240a19}
+.jobActions a:hover{background:#a1d768}
+@media(min-width:851px) and (max-width:1300px){nav{gap:14px}.bar .call{display:none}}
+@media(max-width:950px){.hiring{gap:16px}.jobIcon{width:70px;padding:13px}}
+@media(max-width:760px){.hiring{grid-template-columns:1fr;text-align:center;justify-items:center;padding:36px 0}.jobActions{width:min(100%,360px)}.jobActions>*{padding:10px}}
+#business-card{padding:60px 0}
+.cardSides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.cardSides figure{margin:0}
+.cardSides button{cursor:zoom-in;display:block;width:100%}
+.cardSides img{height:auto;box-shadow:0 10px 24px #15182220;border-radius:8px}
+.cardSides figcaption{display:flex;justify-content:space-between;margin-top:12px;font-weight:650}
+.cardSides a{color:#805625}
+#cardPreview{width:min(96vw,1500px)}
+#cardPreview img{height:auto;max-height:80dvh}
+@media(max-width:700px){.cardSides{grid-template-columns:1fr}}
