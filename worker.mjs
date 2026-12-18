@@ -34,7 +34,7 @@ export default {
         ?.match(/(?:^|; *)__Host-ata=([a-f0-9]{64})\b/)?.[1] || "",
     );
     let data = {};
-    if (req.method === "POST") {
+    if (req.method === "POST" && route !== "POST /api/resume") {
       if (
         req.headers.get("Origin") !== url.origin ||
         req.headers.get("Content-Type") !== "application/json"
@@ -127,9 +127,76 @@ export default {
     if (route === "GET /api/me") return reply(user || {});
     if (!user) return fail(401);
     const { email, staff } = user;
+    if (route === "POST /api/resume") {
+      if (req.headers.get("Origin") !== url.origin) return fail(403);
+      if (Number(req.headers.get("Content-Length") || Infinity) > 1060000)
+        return fail(413);
+      if (!(await env.POSTS.limit({ key })).success) return fail(429);
+      const form = await req.formData().catch(() => null);
+      const file = form?.get("pdf"),
+        note = form?.get("note");
+      if (
+        !(file instanceof File) ||
+        file.size > 1048576 ||
+        typeof note !== "string" ||
+        !note.trim() ||
+        note.length > 1000
+      )
+        return fail(400);
+      const pdf = await file.arrayBuffer(),
+        decode = new TextDecoder();
+      if (
+        !decode.decode(pdf.slice(0, 5)).startsWith("%PDF-") ||
+        !decode.decode(pdf.slice(-1024)).includes("%%EOF")
+      )
+        return fail(400);
+      const count = await sql(
+        "SELECT COUNT(*) AS n FROM tickets JOIN resumes ON ticket=id WHERE email=?",
+        email,
+      ).first();
+      if (count.n >= 5) return fail(409);
+      const [created] = await env.DB.batch([
+        sql(
+          "INSERT INTO tickets(email,title) VALUES(?,?)",
+          email,
+          "استخدام · ارسال رزومه",
+        ),
+        sql(
+          "INSERT INTO resumes(ticket,pdf) VALUES(last_insert_rowid(),?)",
+          pdf,
+        ),
+        sql(
+          "INSERT INTO messages VALUES(last_insert_rowid(),?,?,?)",
+          staff,
+          note.trim(),
+          Date.now(),
+        ),
+      ]);
+      return reply({ ticket: created.meta.last_row_id });
+    }
+    const cv = url.pathname.match(/^\/api\/resume\/(\d+)$/);
+    if (req.method === "GET" && cv) {
+      const row = await sql(
+        "SELECT pdf FROM resumes JOIN tickets ON tickets.id=resumes.ticket WHERE ticket=? AND (email=? OR ?)",
+        cv[1],
+        email,
+        staff,
+      ).first();
+      if (!row) return fail(404);
+      return new Response(new Uint8Array(row.pdf), {
+        headers: {
+          "Content-Type": "application/pdf",
+          "Content-Disposition":
+            'attachment; filename="resume-' + cv[1] + '.pdf"',
+          "Cache-Control": "private, no-store",
+          "X-Content-Type-Options": "nosniff",
+          "Content-Security-Policy": "sandbox",
+        },
+      });
+    }
     if (route === "GET /api/tickets") {
       const { results } = await sql(
-        "SELECT t.*,m.staff,m.body,m.created FROM tickets t JOIN messages m ON m.ticket=t.id WHERE t.email=? OR ? ORDER BY t.id DESC,m.rowid",
+        "SELECT t.*,EXISTS(SELECT 1 FROM resumes WHERE ticket=t.id) AS resume,m.staff,m.body,m.created FROM tickets t JOIN messages m ON m.ticket=t.id WHERE t.email=? OR ? ORDER BY t.id DESC,m.rowid",
         email,
         staff,
       ).all();
@@ -139,12 +206,13 @@ export default {
         email,
         title,
         closed,
+        resume,
         staff,
         body,
         created,
       } of results) {
         if (!tickets.has(id))
-          tickets.set(id, { id, email, title, closed, messages: [] });
+          tickets.set(id, { id, email, title, closed, resume, messages: [] });
         tickets.get(id).messages.push({ staff, body, created });
       }
       return reply([...tickets.values()]);

@@ -45,10 +45,58 @@
     content.innerHTML = html;
     notice.textContent = "";
   }
+  let applying = false;
+  function application() {
+    screen(
+      "ارسال رزومه به پشتیبانی",
+      `<form id="cvForm">
+    <label>نام، شمارهٔ تماس و زمینهٔ همکاری<textarea name="note" required maxlength="1000" rows="4"></textarea></label>
+    <label>فایل رزومه<input type="file" name="pdf" accept="application/pdf,.pdf" required></label>
+    <small>فایل PDF تا ۱ مگابایت. فقط شما و پشتیبانی به فایل این تیکت دسترسی دارید.</small>
+    <button class="primary">ارسال رزومه</button></form><button id="cancelCv">بازگشت به تیکت‌ها</button>`,
+    );
+    $("#cancelCv").onclick = run(() => {
+      applying = false;
+      return dashboard();
+    });
+    $("#cvForm").onsubmit = run(async (e) => {
+      const form = e.target,
+        payload = new FormData(form);
+      if (payload.get("pdf").size > 1048576)
+        throw Error("حجم فایل باید حداکثر ۱ مگابایت باشد.");
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      notice.textContent = "در حال ارسال رزومه…";
+      try {
+        const res = await fetch("api/resume", {
+          method: "POST",
+          body: payload,
+        });
+        if (!res.ok)
+          throw Error(
+            {
+              400: "فایل PDF معتبر و اطلاعات تماس را بررسی کنید.",
+              401: "دوباره وارد حساب شوید.",
+              409: "حداکثر ۵ رزومه برای هر حساب قابل ثبت است.",
+              429: "کمی بعد دوباره تلاش کنید.",
+            }[res.status] || "ارسال انجام نشد. دوباره تلاش کنید.",
+          );
+        const { ticket } = await res.json();
+        applying = false;
+        screen(
+          "رزومه ثبت شد",
+          `<p>کد پیگیری شما <strong>${num(ticket)}</strong> است. پاسخ پشتیبانی را در تیکت‌های من ببینید.</p><button id="trackCv" class="primary">مشاهدهٔ تیکت‌ها</button>`,
+        );
+        $("#trackCv").onclick = run(dashboard);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
   function auth(register = false) {
     const action = register ? "ثبت‌نام" : "ورود";
     screen(
-      action,
+      applying ? action + " برای ارسال رزومه" : action,
       `<form><label>ایمیل<input type=email name=email dir=ltr required autocomplete=email maxlength=254></label>
  <label>رمز عبور<input type=password name=password dir=ltr required minlength=10 maxlength=256 autocomplete="${register ? "new" : "current"}-password"></label>
  <small>حداقل ۱۰ نویسه</small><button class=primary>${action}</button></form>
@@ -69,6 +117,7 @@
     const user = await api("me");
     account.textContent = user.email ? "حساب من" : "ورود / ثبت‌نام";
     if (!user.email) return auth();
+    if (applying) return application();
     const tickets = await api("tickets");
     screen(
       user.staff ? "مدیریت پشتیبانی" : "تیکت‌های من",
@@ -79,7 +128,7 @@
    .map(
      (
        t,
-     ) => `<article><strong>کد ${num(t.id)} · ${escape(t.title)}</strong><small>${user.staff ? escape(t.email) : ""} · ${t.closed ? "بسته" : t.messages.at(-1)?.staff ? "پاسخ داده شد" : "در انتظار پاسخ"}</small>
+     ) => `<article><strong>کد ${num(t.id)} · ${escape(t.title)}</strong>${t.resume ? `<a class="cvDownload" href="api/resume/${t.id}" download>دریافت رزومه (PDF) ↓</a>` : ""}<small>${user.staff ? escape(t.email) : ""} · ${t.closed ? "بسته" : t.messages.at(-1)?.staff ? "پاسخ داده شد" : "در انتظار پاسخ"}</small>
  <details><summary>گفت‌وگو</summary>
  ${t.messages.map((m) => `<small>${m.staff ? "پشتیبانی" : "مشتری"} · ${new Date(m.created).toLocaleString("fa-IR")}</small><p dir=auto>${escape(m.body)}</p>`).join("")}
  ${t.closed ? "" : `<form data-id="${t.id}">${message}</form><button data-close="${t.id}">بستن تیکت</button>`}</details></article>`,
@@ -108,19 +157,28 @@
       });
   }
   $("#dismiss").onclick = () => panel.close();
-  account.onclick = $(".support").onclick = run(async () => {
-    if (location.hostname === "mmdrez123.github.io") {
-      location.assign("https://adib-tarh-ariyan.sonic222390.workers.dev/?account");
-      return;
-    }
-    screen("حساب کاربری و پشتیبانی", "در حال اتصال…");
-    panel.showModal();
-    try {
-      await dashboard();
-    } catch {
-      screen("پشتیبانی", "برای پیگیری درخواست با دفتر شرکت تماس بگیرید.");
-      notice.textContent = "ورود و ثبت‌نام در این نسخه در دسترس نیست.";
-    }
-  });
-  if (new URLSearchParams(location.search).has("account")) account.click();
+  account.onclick =
+    $(".support").onclick =
+    $("#applyJob").onclick =
+      run(async (event) => {
+        applying = event.currentTarget.id === "applyJob";
+        if (location.hostname === "mmdrez123.github.io") {
+          location.assign(
+            "https://adib-tarh-ariyan.sonic222390.workers.dev/?" +
+              (applying ? "resume" : "account"),
+          );
+          return;
+        }
+        screen("حساب کاربری و پشتیبانی", "در حال اتصال…");
+        panel.showModal();
+        try {
+          await dashboard();
+        } catch {
+          screen("پشتیبانی", "برای پیگیری درخواست با دفتر شرکت تماس بگیرید.");
+          notice.textContent = "ورود و ثبت‌نام در این نسخه در دسترس نیست.";
+        }
+      });
+  if (new URLSearchParams(location.search).has("resume"))
+    $("#applyJob").click();
+  else if (new URLSearchParams(location.search).has("account")) account.click();
 })();

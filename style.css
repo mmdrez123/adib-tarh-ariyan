@@ -217,3 +217,8 @@ footer{border-top:3px solid #ba9966}
 #cardPreview{width:min(96vw,1500px)}
 #cardPreview img{height:auto;max-height:80dvh}
 @media(max-width:700px){.cardSides{grid-template-columns:1fr}}
+#applyJob{background:#191c1b;color:white;border-color:#191c1b}
+#applyJob:hover{background:#373d39}
+#panel input[type=file]{font-size:14px}
+#panel button:disabled{opacity:.6;cursor:wait}
+#panel .cvDownload{color:#6b490a;text-decoration:underline;margin:0}
