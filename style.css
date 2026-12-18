@@ -252,3 +252,19 @@ summary,summary:after,.questions a,.cardSides a{color:#30526b}
 @media(min-width:851px){nav{gap:clamp(12px,1.35vw,24px)}}
 @media(max-width:1390px){.bar .call{display:none}}
 @media(max-width:420px){.brand img{width:34vw}.bar .account{padding:6px;font-size:12px}}
+
+#partners .line{display:block;padding-block:36px}
+#partners-title{font-size:21px;margin:0 0 22px}
+#partners .marks{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);align-items:stretch}
+#partners .marks>*{grid-template-rows:74px auto;align-content:start;gap:12px;padding:18px 10px 14px;background:white;border:none;text-align:center;font-size:14px;line-height:1.75;font-weight:600}
+#partners .marks>a:hover{background:#f6f9fc}
+#partners .marks img{max-width:84%;height:68px}
+#partners .msc{width:128px;max-width:100%;height:64px;display:grid;place-items:center}
+#partners .msc img{height:60px}
+.sd-mark{direction:ltr;display:block;overflow:hidden;width:68px;height:68px}
+#partners .sd-mark img{display:block;max-width:none;width:201px;height:auto;transform:translate(-17px,-1px);direction:ltr}
+.partnerNames{display:flex;justify-content:center;gap:24px;padding-top:18px;font-size:16px;font-weight:700}
+.partnerNames span+span{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.contacts address{font-style:normal;line-height:2;color:#fff;margin:12px 0}
+.contacts address strong{display:block;color:var(--orange);font-size:14px}
+@media(max-width:850px){#partners .marks{grid-template-columns:repeat(2,minmax(0,1fr))}#partners .marks>*{font-size:13px}}
