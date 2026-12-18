@@ -8,7 +8,7 @@ button{border:0;background:none;font:inherit;padding:0}
 :focus-visible{outline:3px solid #fe903d;outline-offset:3px}
 h1,h2,h3,p{margin:0}
 img{display:block;max-width:100%}
-.wrap{width:min(1210px,91%);margin:auto}
+.wrap{width:min(1320px,94%);margin:auto}
 header{position:sticky;top:0;background:white;z-index:5;box-shadow:0 1px 0 #0001}
 .bar,nav,.call,.cta,.btn,.outline,.topline,.controls,.line,.end,.pager,#thumbs,dialog div,.tag{display:flex;align-items:center}
 .bar,.topline,.line,.end,dialog div{justify-content:space-between}
@@ -38,7 +38,7 @@ small{font-size:13px;font-weight:500}
 .studio{min-width:0;position:relative}
 .topline{font-size:14px;color:#d8e6f3;padding-inline:8px}
 .topline b,.end span{font:12px monospace;letter-spacing:2px;color:#9eb0c3}
-#viewport{height:clamp(365px,33vw,472px);position:relative;isolation:isolate}
+#viewport{height:clamp(365px,35vw,510px);position:relative;isolation:isolate}
 #viewport:before,#viewport:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
 #viewport:before{background:linear-gradient(#c6e7ff15 1px,transparent 1px),linear-gradient(90deg,#c6e7ff15 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000 38%,transparent 74%)}
 #viewport:after{inset:0;height:92%;width:auto;margin:auto;aspect-ratio:1;border:1px dashed #d1e8ff40;border-radius:50%;box-shadow:0 0 0 22px #ffffff03}

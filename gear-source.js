@@ -132,46 +132,177 @@ function around(count, r, fn) {
     fn(r * Math.cos(a), r * Math.sin(a), a);
   }
 }
+const chrome = metal(0xe4efff, 0.12, 0.95),
+  brass = metal(0xe69736, 0.31, 0.78),
+  satin = metal(0x9caec3, 0.23, 0.87);
+function turned(profile, mat, spread = 0) {
+  const points = [...profile, profile[0]].map(([r, z]) => new T.Vector2(r, z));
+  const geo = new T.LatheGeometry(points, 128);
+  geo.rotateX(Math.PI / 2);
+  return add(geo, mat, 0, 0, 0, spread);
+}
+function drilled(r, bore, count, pitch, hole, d, mat, z, b, spread) {
+  const shape = new T.Shape().absarc(0, 0, r, 0, tau, false);
+  shape.holes.push(circle(bore));
+  around(count, pitch, (x, y) => shape.holes.push(circle(hole, x, y)));
+  return extrude(shape, d, mat, z, b, spread);
+}
 part(() => {
-  ring(1.86, 1.48, 0.88, iron, 0, -0.7);
-  ring(0.97, 0.55, 0.88, silver, 0, 0.7);
-  around(14, 1.225, (x, y) =>
-    add(new T.SphereGeometry(0.25, 36, 24), bright, 0, x, y),
+  // Machine both raceways around the same pitch circle.
+  const pitch = 1.21,
+    count = 11;
+  const groove = Array.from({ length: 17 }, (_, i) => {
+    const z = (i - 8) * 0.025;
+    return [Math.sqrt(0.311 ** 2 - z * z), z];
+  });
+  turned(
+    [
+      [1.87, -0.41],
+      [1.87, 0.41],
+      [1.82, 0.46],
+      [1.49, 0.46],
+      [1.45, 0.42],
+      ...groove.map(([r, z]) => [pitch + r, -z]),
+      [1.45, -0.42],
+      [1.49, -0.46],
+      [1.82, -0.46],
+    ],
+    satin,
+    -0.72,
   );
-  for (const side of [-1, 1])
-    ring(1.36, 1.09, 0.05, gold, side * 0.26, side * 1.35);
+  turned(
+    [
+      ...groove.map(([r, z]) => [pitch - r, z]),
+      [0.97, 0.42],
+      [0.93, 0.46],
+      [0.595, 0.46],
+      [0.54, 0.405],
+      [0.54, -0.405],
+      [0.595, -0.46],
+      [0.93, -0.46],
+      [0.97, -0.42],
+    ],
+    silver,
+    0.72,
+  );
+  const ball = new T.SphereGeometry(0.303, 48, 32);
+  around(count, pitch, (x, y) => add(ball, chrome, 0, x, y));
+  const rivet = new T.SphereGeometry(0.043, 16, 10);
+  for (const s of [-1, 1]) {
+    for (const [r, inner, spread] of [
+      [1.805, 1.52, -0.72],
+      [0.903, 0.62, 0.72],
+    ]) {
+      ring(r, inner, 0.005, bright, s * 0.462, spread, 0.001);
+      ring(r - 0.037, r - 0.05, 0.003, iron, s * 0.466, spread, 0.001);
+      ring(
+        inner + 0.034,
+        inner + 0.023,
+        0.003,
+        satin,
+        s * 0.466,
+        spread,
+        0.001,
+      );
+    }
+    drilled(
+      1.425,
+      0.995,
+      count,
+      pitch,
+      0.192,
+      0.019,
+      brass,
+      s * 0.259,
+      0.004,
+      s * 1.52,
+    );
+    around(count, pitch, (_, __, a) => {
+      const t = a + Math.PI / count;
+      add(
+        rivet,
+        bright,
+        s * 0.272,
+        pitch * Math.cos(t),
+        pitch * Math.sin(t),
+        s * 1.52,
+      ).scale.z = 0.54;
+    });
+  }
 });
 part(() => {
-  const plate = new T.Shape().absarc(0, 0, 1.84, 0, tau, false);
-  plate.holes.push(circle(0.68));
-  around(8, 1.46, (x, y) => plate.holes.push(circle(0.15, x, y)));
-  extrude(plate, 0.38, iron);
-  ring(1.14, 0.68, 0.14, silver, 0.26, 0.45);
-  ring(0.86, 0.68, 0.65, silver, 0.65, 1);
-  ring(0.89, 0.68, 0.06, gold, 1.01, 1.25);
+  drilled(1.84, 0.68, 8, 1.46, 0.154, 0.42, satin, 0, 0.022, 0);
+  ring(1.17, 0.68, 0.095, silver, 0.28, 0.36);
+  turned(
+    [
+      [1.04, 0.34],
+      [1.04, 0.4],
+      [0.86, 0.68],
+      [0.86, 0.92],
+      [0.82, 0.96],
+      [0.68, 0.96],
+      [0.68, 0.34],
+    ],
+    silver,
+    0.78,
+  );
+  ring(0.844, 0.69, 0.038, brass, 0.983, 1.18);
+  for (const s of [-1, 1])
+    ring(1.795, 1.765, 0.005, bright, s * 0.234, 0, 0.001);
   around(8, 1.46, (x, y) => {
-    for (const [radius, height, z, mat, n] of [
-      [0.125, 0.8, -0.12, silver, 32],
-      [0.225, 0.17, 0.29, dark, 6],
+    for (const [r, h, z, mat, n, spread] of [
+      [0.12, 0.91, -0.14, iron, 32, 1.39],
+      [0.226, 0.06, 0.265, bright, 48, 1.39],
+      [0.205, 0.152, 0.368, dark, 6, 1.39],
+      [0.154, 0.009, 0.446, satin, 6, 1.39],
+      [0.215, 0.185, -0.33, iron, 6, -0.85],
     ]) {
-      add(
-        new T.CylinderGeometry(radius, radius, height, n),
-        mat,
-        z,
-        x,
-        y,
-        1.55,
-      ).rotation.x = Math.PI / 2;
+      add(new T.CylinderGeometry(r, r, h, n), mat, z, x, y, spread).rotation.x =
+        Math.PI / 2;
     }
   });
 });
 part(() => {
-  ring(1.53, 0.39, 0.7, iron, 0);
+  // Two V grooves and a bored web with a removable centre bushing.
+  turned(
+    [
+      [1.84, -0.51],
+      [1.84, -0.42],
+      [1.53, -0.3],
+      [1.53, -0.19],
+      [1.84, -0.065],
+      [1.84, 0.065],
+      [1.53, 0.19],
+      [1.53, 0.3],
+      [1.84, 0.42],
+      [1.84, 0.51],
+      [1.8, 0.55],
+      [1.46, 0.55],
+      [1.4, 0.49],
+      [1.4, -0.49],
+      [1.46, -0.55],
+      [1.8, -0.55],
+    ],
+    satin,
+  );
+  drilled(1.4, 0.64, 6, 1.03, 0.256, 0.32, iron, 0, 0.022, 0.67);
+  ring(0.635, 0.39, 1.09, silver, 0, 1.24);
   for (const s of [-1, 1]) {
-    ring(1.84, 0.39, 0.14, silver, 0.43 * s, s * 0.84);
-    ring(0.67, 0.39, 0.28, gold, 0.64 * s, s * 1.35);
+    ring(1.77, 1.51, 0.01, bright, s * 0.552, 0, 0.003);
+    ring(1.69, 1.62, 0.01, dark, s * 0.565, 0, 0.002);
+    drilled(
+      0.726,
+      0.391,
+      6,
+      0.56,
+      0.052,
+      0.09,
+      brass,
+      s * 0.612,
+      0.009,
+      1.24 + s * 0.48,
+    );
   }
-  ring(1.78, 1.52, 0.11, silver, 0);
 });
 $("part").onchange = (e) => {
   const index = e.target.selectedIndex;
