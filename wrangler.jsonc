@@ -1,0 +1,10 @@
+{
+ "name":"adib-tarh-ariyan",
+ "main":"worker.mjs",
+ "vars":{"STAFF_EMAIL":"support@adib.invalid"},
+ "compatibility_date":"2026-03-01",
+ "compatibility_flags":["nodejs_compat"],
+ "assets":{"directory":"./dist"},
+ "d1_databases":[{"binding":"DB","database_name":"adib-tarh-ariyan-db","database_id":"c2cedf35-d8c6-482e-b83a-f60f0f353472"}],
+ "ratelimits":[{"name":"AUTH","namespace_id":"101","simple":{"limit":8,"period":60}},{"name":"POSTS","namespace_id":"102","simple":{"limit":20,"period":60}}]
+}

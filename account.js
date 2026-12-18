@@ -109,6 +109,10 @@
   }
   $("#dismiss").onclick = () => panel.close();
   account.onclick = $(".support").onclick = run(async () => {
+    if (location.hostname === "mmdrez123.github.io") {
+      location.assign("https://adib-tarh-ariyan.sonic222390.workers.dev/?account");
+      return;
+    }
     screen("حساب کاربری و پشتیبانی", "در حال اتصال…");
     panel.showModal();
     try {
@@ -118,4 +122,5 @@
       notice.textContent = "ورود و ثبت‌نام در این نسخه در دسترس نیست.";
     }
   });
+  if (new URLSearchParams(location.search).has("account")) account.click();
 })();
