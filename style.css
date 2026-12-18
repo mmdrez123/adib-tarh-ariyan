@@ -162,3 +162,36 @@ details p{padding-top:12px;color:#405269}
 #notice{color:#a0390a}
 @media(max-width:1180px){.call{display:none}}
 @media(max-width:600px){.brand img{width:37vw}.account{font-size:12px;padding:7px}}
+
+/* Brushed bronze and ivory */
+:root{--ink:#191a1a;--orange:#dfbd82;--line:#ded8cd}
+body{background:#f6f3ed}
+header{background:#fffdf9ef;backdrop-filter:blur(16px);box-shadow:0 1px #b19d7740}
+.bar .account,#part{border-radius:3px;background:#1a1b1b;border:1px solid #ac9062}
+.bar .account{padding:9px 17px}
+nav a:hover,.call:hover,.support:hover,.call svg,.questions a,.services b{color:#855e28}
+.hero,footer,#gallery{background:#101112;color:#fffbf2}
+.hero{background:radial-gradient(ellipse at 24% 43%,#393632 0,transparent 51%),linear-gradient(112deg,#181919,#0c0d0e);border-bottom:2px solid #c09d67}
+.signature{font:12px Georgia,serif;letter-spacing:.42em;color:#e3c18d;text-align:right;margin-bottom:23px}
+.tag:before{height:1px;width:44px;background:#b79765}
+.hero .tag,#gallery .tag,footer .tag{color:#eadac2}
+h1{line-height:1.48}
+h1 em{background:linear-gradient(115deg,#c59d61,#ffe6b5,#c79f68);background-clip:text;color:transparent}
+.intro p,.caption p,footer p,.guide,.topline,.topline b{color:#d3d0c9}
+.btn,.outline,.controls,.controls button,.zoom button,.pager button,#enlarge{border-radius:3px}
+.btn{background:linear-gradient(111deg,#c19c63,#efd4a4);box-shadow:inset 0 0 0 1px #fff3}
+.btn:hover{background:#ffe5b8}
+.outline{border-color:#bca98980}
+#viewport:before{background:repeating-radial-gradient(circle,#e6c18720 0 1px,transparent 1px 57px);mask-image:radial-gradient(circle,#000 40%,transparent 73%)}
+#viewport:after{border:1px solid #ddbd8638;box-shadow:0 0 0 12px #fff1,0 0 80px #ffda9310}
+.controls,.zoom button,.pager button{background:#141414c9;border-color:#c3a16a66}
+.partners,.questions{background:#fffdfa}
+.services{gap:1px;background:var(--line);border:1px solid var(--line)}
+.services article,aside{border-radius:0;background:#fffcf6;transition:background .3s}
+.services article{border:none}
+.services article:hover{background:#f2eadc}
+.services article p,.history p{color:#53514d}
+#gallery{background:linear-gradient(120deg,#252422,#101112 70%)}
+footer{border-top:3px solid #ba9966}
+@media(min-width:1001px){.lead{padding-block:58px}.pad{padding-block:96px}.services article{padding:35px}}
+@media(max-width:600px){.bar .account{padding:7px}.signature{margin-bottom:13px;font-size:10px}.hero{background:radial-gradient(ellipse at 50% 72%,#363330,#101112 64%)}}
