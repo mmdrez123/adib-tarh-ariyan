@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mmdrez123.github.io/adib-tarh-ariyan/sitemap.xml
